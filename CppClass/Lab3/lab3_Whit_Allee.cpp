@@ -12,6 +12,7 @@
 #include <fstream>
 #include <cstdlib>
 #include <string>
+#include <cctype>
 using namespace std;
 
 // CD Class Declaration
@@ -127,15 +128,17 @@ void displayUnreadCollectionErrMsg();
 void displayCollection(CD collection[], int collectionSize);
 
 // Sort a Collection Functions
-void sortCollection(CD collection[], int size);
+void sortCollection(CD collection[], int collectionSize);
 void swap(CD &a, CD &b);
-void selectionSortArtists(CD collection[], int size);
+void selectionSortArtists(CD collection[], int collectionSize);
 
 // Find a CD Functions
-void findCD();
+void findCD(CD collection[], int collectionSize);
+int linearSearchCDs(string title, string artist, CD collection[], int collectionSize);
+string toLowerString(string str);
 
 // Edit a CD Functions
-void editCD();
+void editCD(CD collection[], int collectionSize);
 
 // Math Menu Functions
 void mathBreak();
@@ -208,14 +211,14 @@ int main() {
         if (!alreadyReadCollection) {
           displayUnreadCollectionErrMsg();
         } else {
-          findCD();
+          findCD(collection, collectionSize);
         }
         break;
       case EDIT_CD:
         if (!alreadyReadCollection) {
           displayUnreadCollectionErrMsg();
         } else {
-          editCD();
+          editCD(collection, collectionSize);
         }
         break;
       case MATH_BREAK:
@@ -349,9 +352,9 @@ void displayCollection(CD collection[], int collectionSize) {
  Outputs: None
  Purpose: This function allows the user to sort a collection.
 ***************************************************/
-void sortCollection(CD collection[], int size) {
+void sortCollection(CD collection[], int collectionSize) {
   cout << "Sorting CD Collection by artist, alphabetically ascending." << endl;
-  selectionSortArtists(collection, size);
+  selectionSortArtists(collection, collectionSize);
   cout << "Collection sorted." << endl;
   waitForUser();
 }
@@ -374,13 +377,13 @@ void swap(CD &a, CD &b) {
  Outputs: None
  Purpose: This function uses a selection sort algorithm to sort a CD collection in ascending order alphabetically by artist name.
 ***************************************************/
-void selectionSortArtists(CD collection[], int size) {
+void selectionSortArtists(CD collection[], int collectionSize) {
   int minIndex;
   string minArtist, currentArtist;
-  for (int start = 0; start < (size - 1); start++) {
+  for (int start = 0; start < (collectionSize - 1); start++) {
     minIndex = start;
     minArtist = collection[start].getArtist();
-    for (int index = (start + 1); index < size; index++) {
+    for (int index = (start + 1); index < collectionSize; index++) {
       currentArtist = collection[index].getArtist();
       if (currentArtist < minArtist) {
         minArtist = currentArtist;
@@ -398,22 +401,137 @@ void selectionSortArtists(CD collection[], int size) {
  Outputs: None
  Purpose: This function allows the user to find a CD. 
 ***************************************************/
-void findCD() {
-  cout << "Find a CD Not Implemented" << endl << "-----------" << endl;
-  waitForUser();
+void findCD(CD collection[], int collectionSize) {
+  // intialize varibales for search loop
+  char again = 'y';
+  string searchTitle;
+  string searchArtist;
+
+  do {
+    // get user input for CD search
+    system("clear");
+    cout << "Find CD" << endl << "--------------------" << endl;
+    cout << "Enter the title of the CD you are searching for and then press [Enter]..." << endl;
+    cout << "Title: ";
+    cin.ignore();
+    getline(cin, searchTitle);
+    cout << endl << "Enter the artist of the CD you are searching for and then press [Enter]..." << endl;
+    cout << "Artist: ";
+    getline(cin, searchArtist);
+
+    // search for CD with linear search
+    int position = linearSearchCDs(searchTitle, searchArtist, collection, collectionSize);
+    if (position == -1) {
+      // display "not fpund" message
+      cout << endl << "No matching CD found in collection.";
+    } else {
+      // display found CD
+      cout << endl << "CD found in position " << position << " in the collection." << endl;
+      cout << "Artist: " << collection[position].getArtist() << endl;
+      cout << "Title: " << collection[position].getTitle() << endl;
+      cout << "Year: " << collection[position].getYear() << endl;
+    }
+
+    // ask about searching again
+    cout << "Would you like to find another CD? (Y/N)";
+    cin >> again;
+    system("clear");
+  } while (tolower(again) == 'y');
+}
+
+/***************************************************
+ Funtion: linearSearchCDs
+ Inputs: title, artist, collection (CD array), collectionSize (int)
+ Outputs: integer position in the array of found CD, -1 if not found
+ Purpose: This function performs a linear search on the CD array for a match to an input title and artist name.
+***************************************************/
+int linearSearchCDs(string title, string artist, CD collection[], int collectionSize) {
+  // intialize variables in function
+  int position = -1, index = 0;
+  // search thru collection until match is found
+  while (position == -1 && index < collectionSize) {
+    if (toLowerString(title) == toLowerString(collection[index].getTitle()) && toLowerString(artist) == toLowerString(collection[index].getArtist())) {
+      position = index;
+    }
+    index++;
+  }
+  return position;
+}
+
+/***************************************************
+ Funtion: toLowerString
+ Inputs: string address
+ Outputs: str (lower case)
+ Purpose: makes a whole string lower case.
+***************************************************/
+string toLowerString(string str) {
+  // loop thru each character ina string and change it to lowercase
+  for (char &c : str) {
+    c = tolower(c);
+  }
+  return str;
 }
 
 
 // Edit a CD Function Definitions vvvvv
 /***************************************************
  Funtion: editCD
- Inputs: None
+ Inputs: collection (CD array), collectionsSize (integer length of collection)
  Outputs: None
- Purpose: This function allows the user to edit a CD. (Not implemented)
+ Purpose: This function allows the user to edit a CD. 
 ***************************************************/
-void editCD() {
-  cout << "Edit a CD Not Implemented" << endl << "-----------" << endl;
-  waitForUser();
+void editCD(CD collection[], int collectionSize) {
+  // intialize variable for searching loop
+  char again = 'y';
+  string searchTitle;
+  string searchArtist;
+
+  do {
+    // Get user unput for what CD to edit
+    system("clear");
+    cout << "Edit CD" << endl << "--------------------" << endl;
+    cout << "Enter the title of the CD you'd like to edit and then press [Enter]..." << endl;
+    cout << "Title: ";
+    cin.ignore();
+    getline(cin, searchTitle);
+    cout << endl << "Enter the artist of the CD you'd like to edit and then press [Enter]..." << endl;
+    cout << "Artist: ";
+    getline(cin, searchArtist);
+
+    // search for CD to edit
+    int position = linearSearchCDs(searchTitle, searchArtist, collection, collectionSize);
+    if (position == -1) {
+      cout << endl << "No matching CD found in collection.";
+    } else {
+      // Display CD to edit
+      cout << endl << "CD to edit found in position " << position << " in the collection." << endl;
+      cout << "Artist: " << collection[position].getArtist() << endl;
+      cout << "Title: " << collection[position].getTitle() << endl;
+      cout << "Year: " << collection[position].getYear() << endl;
+      // go trhu each field and offer to edit
+      cout << "Enter any changes to the following fields for this CD..." << endl;
+      string newArtist;
+      string newTitle;
+      int newYear;
+
+      cout << endl << "New Artist: ";
+      getline(cin, newArtist);
+      collection[position].setArtist(newArtist);
+
+      cout << endl << "New Title: ";
+      getline(cin, newTitle);
+      collection[position].setTitle(newTitle);
+
+      cout << endl << "New Year: ";
+      cin >> newYear;
+      collection[position].setYear(newYear);
+    }
+
+    // Offer to search and edit another CD
+    cout << endl << "Would you like to edit another CD? (Y/N)";
+    cin >> again;
+    system("clear");
+  } while (tolower(again) == 'y');
 }
 
 
