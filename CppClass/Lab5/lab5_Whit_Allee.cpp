@@ -5,7 +5,9 @@
  This program includes a main menu and a collection
  of functions to read, display, sort, find, and edit
  a collection of CDs. It also allows users to add
- and delete tracks for each CD.
+ and delete tracks for each CD. It also allows users
+ to play the even or odd game, the prime number game,
+ and to reverse a string.
 ***************************************************/
 
 #include <iostream>
