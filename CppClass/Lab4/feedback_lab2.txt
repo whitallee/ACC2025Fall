@@ -1,0 +1,12 @@
+You need to remove that readFromInputStream method. You were not directed to have that and it does not belong in the class definition.
+
+You have not included comments in your actual code. This counts as part of your grade.
+Your comments in the code should describe what the code below the comment does – a summary or some important details about the code, etc.
+See my solution attached as an example of what I am expecting.
+
+The assignment specifically tells you:
+You should NEVER use break, exit, quit, end, return, or anything to leave a loop, function, or other construct prematurely, unless it is part of the structure as in a switch statement.
+
+You have done this in your readCollection function
+
+Program output is correct.

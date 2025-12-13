@@ -1,0 +1,116 @@
+Lab 4: Dynamically Allocated Arrays, Pointers
+
+You are allowed to use my solution as the start for this lab. You will learn more if you make modifications to your code to address feedback about your previous lab.
+Note: Your program should not display, sort, find, edit, add tracks or delete tracks if the collection has not been read.
+
+You will add to and modify the Lab 3 of your choice (your corrected code or my solution) to enable tracks for each CD to be added, displayed and deleted. You do not have to give the user the ability to edit tracks.
+
+You will use an array of CD objects for your collection, which you should have been doing since Lab 2. You will use one vector for the getAllTracks new method in your CD class. This method will go through the array of track strings and put each track name in the vector, then return the vector. Your display function will loop through the vector and display each track name for the CD, indented and numbered as shown in the sample output below. Other than this you will not use a vector for any reason in your Lab 4.
+
+Modifications to your program:
+You will add two new menu options, so your menu will now be:
+
+Read Collection
+Display Collection
+Sort Collection
+Find a CD
+Edit a CD
+Add Tracks for a CD
+Delete All Tracks for a CD
+Math Break
+Quit
+ 
+
+Option 2 – Display Collection
+
+The tracks should be displayed below the correct CD, indented and numbered, for example:
+
+Lamb of God                                Sacrament       2006
+Testament                                    Demonic          1997
+         1. Demonic Refusal
+         2. The Burning Times
+         3. Together as One
+         4. Jun-Jun
+         5. John Doe
+         6. Murky Waters
+         7. Hatred’s Rise
+         8. Distorted Lives
+         9. New Eyes of Old
+         10. The Thousand Thrones
+         11. Nostrovia
+Five Finger Death Punch                         American Capitalist     2011
+etc.
+
+Option 5 – Edit a CD
+You will modify this function so that it first finds the CD to edit, then it passes a pointer to this CD object (not the entire array of objects) to a function that will perform the actual editing, including finding out which fields to edit and getting the values. This new edit function will be a void function, using the parameter list to get the changes back to the calling function.
+
+
+Option 6 – Add Tracks for a CD (this will be the most involved):
+You will first have to find the CD for which the tracks will be added.
+Once it has been found you will ask the user how many tracks there are. You will invoke the object member function to set the number of tracks. 
+Then you will prompt for and read each track name from the user and store them in the tracks array. Do not assume they will add all of the track names. You must keep up with the maximum number of tracks the CD could have and the actual number of tracks it has.
+
+When the user selects to add tracks to a CD you must first check to see if it has any tracks and if it does not then you will ask for the maximum number of tracks and invoke the method to set maxTracks. If the CD already has tracks, do not ask for maxTracks. Then you will write a loop to ask for tracks until they do not want to enter anymore or until you have filled the tracks array. So the can add additional tracks to a CD if the tracks array has not already been filled.
+
+(Class modifications are discussed below.)
+
+Option 7 – Delete All Tracks for a CD
+You will first have to find the CD and verify that it does have tracks. (You can check the member variable numTracks for this.) You will delete all of the tracks. In the deleteTracks method you will start by deallocating the array of tracks, making sure not to leave a dangling pointer. Then you will reset the numTracks and maxTracks variables.
+
+Modifications to your CD class declaration:
+You will add to your class new member variables:
+Maximum number of tracks
+Number of tracks used
+tracks, which will be declared as a pointer to string
+
+You will add to your class new member functions:
+copy constructor – CD(const CD&)
+destructor - ~CD
+void setMaxTracks(int numberOfTracks)
+This function will allocate memory for the array
+Int getMaxTracks()
+int getNumTracks()
+vector<string> getAllTracks()
+bool setTrackName(string trackName)
+void deleteTracks()
+
+Add to your default constructor so that it sets the maximum number of tracks and number of tracks used for a CD to 0 (zero). You will use one of these in your display function to tell whether or not there are any tracks to display. 
+
+You will add a destructor to clean up the dynamically allocated memory, if there is any. Do not free the memory if there is none. Once you have freed the memory be sure to set your data attributes accordingly.
+
+You will submit the following:
+Your program source code named “lab4_Lastname.cpp”
+
+NOTE – Violating any of the following will get you points deducted on your lab:
+
+Your main() controls the program. Your main() should never just call another function to do all the work.
+You should NEVER call main().
+You should NEVER intentionally write an infinite loop.
+You should NEVER use break, exit, quit, end, return, or anything to leave a loop, function, or other construct prematurely, unless it is part of the structure as in a switch statement.
+You should NEVER have a function call itself, unless it is intentional recursion.
+You should NEVER use global variables. However, you may use global constants if it is appropriate and they are used properly.
+You should have only one return statement in a function that returns a value. (Recursion is the exception.)
+ 
+
+Lab Grade Points            
+
+Comments 
+Including:
+Program description (comment block at top of program with name, lab number and complete program description)
+Function descriptions (see function heading below)
+Comments at major algorithm steps (at a minimum)
+Followed directions
+Correct output
+Structured program design
+Meaningful identifier names
+
+
+Function heading should look similar to this:
+
+/************************************************/
+/* Function:  primeNumber                                                    */
+/* Inputs:    integer to test                                                       */
+/* Outputs:   1 if prime, 0 if not prime                                  */
+/* Purpose:   This function takes one integer input           */
+/*            and determines if it is prime or not.                     */
+/***********************************************/

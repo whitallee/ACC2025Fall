@@ -1,0 +1,11 @@
+You do not need those extra methods you defined.
+
+I am just grading the sort, search and edit functions.
+
+Be sure to include comments in your code.
+Your comments in the code should describe what the code below the comment does – a summary or some important details about the code, etc.
+See my solution as an example of what I am expecting.
+
+In your edit function, do not assume they want to edit all fields.
+
+Other than this your program functions correctly.
